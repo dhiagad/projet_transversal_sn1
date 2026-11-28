@@ -86,3 +86,30 @@ main nav a {
     margin-right: 12px;
 }
 
+/* classement */
+
+table{
+    margin-top: 20px;
+    border-collapse: collapse;
+    margin: auto;
+    text-align: left;
+    width:60%;
+}
+
+thead{
+    background-color:  #535353;
+    color: white;
+}
+
+th, td{
+    padding: 1%;
+}
+
+.gris{
+    background-color: #bcbcbc;
+}
+
+.player{
+    background-color: #a70606;
+    color:#ffffff;
+}

@@ -7,17 +7,19 @@ if (isset($_SESSION['username'])) {
 }
 
 else{ ?>
-    <h1>Connexion</h1>
-    <form method="post">
-        <label>Username : </Label>
-        <input type="texte" name="username"><br/>
-        <label>Email : </Label>
-        <input type="email" name="email"><br/>
-        <label>Password : </Label>
-        <input type="password" name="password"><br/>
-        <input type="submit" value="Valider" name="connect">
-    </form>
-    <p>Pas de compte? <a href = inscription.php>Inscrivez vous.</a></p>
+    <main>
+        <h1>Connexion</h1>
+        <form method="post">
+            <label>Username : </Label>
+            <input type="texte" name="username"><br/>
+            <label>Email : </Label>
+            <input type="email" name="email"><br/>
+            <label>Password : </Label>
+            <input type="password" name="password"><br/>
+            <input type="submit" value="Valider" name="connect">
+        </form>
+        <p>Pas de compte? <a href = inscription.php>Inscrivez vous.</a></p>
+    </main>
     <?php
     if (isset($_POST['connect' ])) {
         $stmt = $dbh->prepare("SELECT * FROM users WHERE email = :email and username = :username");

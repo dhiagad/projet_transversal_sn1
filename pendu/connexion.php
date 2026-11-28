@@ -16,7 +16,7 @@ else{ ?>
             <input type="email" name="email"><br/>
             <label>Password : </Label>
             <input type="password" name="password"><br/>
-            <input type="submit" value="Valider" name="connect">
+            <button type="submit" name="connect">Se connecter</button>
         </form>
         <p>Pas de compte? <a href = inscription.php>Inscrivez vous.</a></p>
     </main>

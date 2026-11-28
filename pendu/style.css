@@ -75,6 +75,7 @@ main form input {
 }
 
 main form button {
+    background-color: #535353;
     padding: 9px 14px;
     border: 0;
     border-radius: 4px;

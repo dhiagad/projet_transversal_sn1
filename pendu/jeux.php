@@ -106,13 +106,49 @@ require 'header.php';
             <button type="submit" name="reset">Réessayer</button>
         </form>
         <?php
+        $score = $dbh->prepare("SELECT multiplicateur FROM difficulty WHERE name = :difficulty");
+        $score->execute(['difficulty' => $_SESSION['difficulty']]);
+        $multiplicateur = $score->fetchColumn();
+
         if ($victoire) {
             echo "<h2>Bravo ! Vous avez gagné !</h2>";
+
+            $pointsGagnes = $multiplicateur * ((6 - $_SESSION['erreurs']) + strlen($mot));
+
+            $score = $dbh->prepare("INSERT INTO games (word, difficulty, victory, points, created_at, username) VALUES (:word, :difficulty, true, :points, now(), :username)");
+            $score->execute([
+                'username' => $_SESSION['username'],
+                'word' => $_SESSION['mot'],
+                'difficulty' => $_SESSION['difficulty'],
+                'points' => $pointsGagnes,
+            ]);
+
+            $classement = $dbh->prepare("UPDATE users SET score = score + :points WHERE username = :username");
+            $classement->execute([
+                'username' => $_SESSION['username'],
+                'points' => $pointsGagnes,
+            ]);
         }
 
         if ($_SESSION['erreurs'] >= 6) {
             echo "<h2> perdu !</h2>";
             echo "<p>Le mot c'était : " . htmlspecialchars($mot, ENT_QUOTES, 'UTF-8') . "</p>";
+
+            $pointsPerdus = $multiplicateur * strlen($mot);
+
+            $score = $dbh->prepare("INSERT INTO games (word, difficulty, victory, points, created_at, username) VALUES (:word, :difficulty, false, :points, now(), :username)");
+            $score->execute([
+                'username' => $_SESSION['username'],
+                'word' => $_SESSION['mot'],
+                'difficulty' => $_SESSION['difficulty'],
+                'points' => -1 * $pointsPerdus,
+            ]);
+
+            $classement = $dbh->prepare("UPDATE users SET score = score + :points WHERE username = :username");
+            $classement->execute([
+                'username' => $_SESSION['username'],
+                'points' => -1 * $pointsPerdus,
+            ]);
         }
     }
     ?>

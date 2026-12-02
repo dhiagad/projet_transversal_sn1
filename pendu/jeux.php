@@ -6,6 +6,8 @@ if (!isset($_SESSION['username'])) {
     exit;
 }
 
+$message = '';
+
 if (isset($_POST['reset'])) {
     unset($_SESSION['mot'], $_SESSION['lettresTrouvees'], $_SESSION['erreurs']);
     $difficultyQuery = isset($_SESSION['difficulty'])
@@ -21,26 +23,32 @@ if ($requestedDifficulty !== null && $requestedDifficulty !== ($_SESSION['diffic
 }
 
 if (!isset($_SESSION['mot'])) {
+    $sql = 'SELECT words.word, words.difficulty, difficulty.nb_lettre
+            FROM words
+            INNER JOIN difficulty ON words.difficulty = difficulty.name';
+    $params = [];
+
     if ($requestedDifficulty !== null) {
-        $_SESSION['difficulty'] = $requestedDifficulty;
-        $wordQuery = $dbh->prepare('SELECT `word` FROM `words` WHERE `difficulty` = :difficulty ORDER BY RAND() LIMIT 1');
-        $wordQuery->execute(['difficulty' => $requestedDifficulty]);
-    } else {
-        unset($_SESSION['difficulty']);
-        $wordQuery = $dbh->query('SELECT `word` FROM `words` ORDER BY RAND() LIMIT 1');
+        $sql .= ' WHERE words.difficulty = :difficulty';
+        $params['difficulty'] = $requestedDifficulty;
     }
 
-    $selectedWord = $wordQuery->fetchColumn();
+    $sql .= ' ORDER BY RAND() LIMIT 1';
+    $wordQuery = $dbh->prepare($sql);
+    $wordQuery->execute($params);
+    $selectedWord = $wordQuery->fetch(PDO::FETCH_ASSOC);
+
     if ($selectedWord === false) {
         $message = 'Aucun mot disponible pour cette difficulté.';
     } else {
-        $_SESSION['mot'] = strtoupper($selectedWord);
-        $_SESSION['lettresTrouvees'] = [];
+        $_SESSION['mot'] = strtoupper($selectedWord['word']);
+        $letters = array_unique(str_split($_SESSION['mot']));
+        shuffle($letters);
+        $_SESSION['lettresTrouvees'] = array_slice($letters, 0, (int) $selectedWord['nb_lettre']);
         $_SESSION['erreurs'] = 0;
+        $_SESSION['difficulty'] = $selectedWord['difficulty'];
     }
 }
-
-$message = $message ?? '';
 
 if (isset($_SESSION['mot'])) {
     $mot = $_SESSION['mot'];

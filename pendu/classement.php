@@ -1,5 +1,9 @@
 <?php
 require'header.php';
+if (!isset($_SESSION['username'])) {
+    header('Location: index.php');
+    exit;
+} 
 ?>
 <main>
     <table>
@@ -14,7 +18,8 @@ require'header.php';
             $classement->execute([]);
             $joueurs = $classement -> fetchAll(PDO::FETCH_ASSOC);
             foreach ($joueurs as $rank => $joueur){
-                if (isset($_SESSION['username'])) {
+                
+                if ($rank % 2 == 0){
                     if ($joueur['username'] == $_SESSION['username' ]){
                         ?>
                         <tr>
@@ -24,24 +29,35 @@ require'header.php';
                         </tr>
                         <?php
                     }
-                }
-                elseif ($rank % 2 == 0){
+                    else{ 
                     ?>
                     <tr>
                         <td><?php echo htmlspecialchars($joueur['username']); ?></td>
                         <td><?php echo htmlspecialchars($rank + 1); ?></td>
                         <td><?php echo htmlspecialchars($joueur['score']); ?></td>
                     </tr>
-                <?php
+                    <?php
+                    }
                 }
                 else{
+                    if ($joueur['username'] == $_SESSION['username' ]){
+                    ?>
+                        <tr>
+                            <td class ="player"><?php echo htmlspecialchars($joueur['username']); ?></td>
+                            <td class ="player"><?php echo htmlspecialchars($rank + 1); ?></td>
+                            <td class ="player"><?php echo htmlspecialchars($joueur['score']); ?></td>
+                        </tr>
+                        <?php
+                    }
+                    else{
                     ?>
                     <tr>
                         <td class = "gris"><?php echo htmlspecialchars($joueur['username']); ?></td>
                         <td class = "gris"><?php echo htmlspecialchars($rank + 1); ?></td>
                         <td class = "gris"><?php echo htmlspecialchars($joueur['score']); ?></td>
                     </tr>
-                <?php
+                    <?php
+                    }
                 }
             }
             ?>

@@ -115,11 +115,12 @@ require 'header.php';
 
             $pointsGagnes = $multiplicateur * ((6 - $_SESSION['erreurs']) + strlen($mot));
 
-            $score = $dbh->prepare("INSERT INTO games (word, difficulty, victory, points, created_at, username) VALUES (:word, :difficulty, true, :points, now(), :username)");
+            $score = $dbh->prepare("INSERT INTO games (word, difficulty, attempts, victory, points, created_at, username) VALUES (:word, :difficulty, :attempt, true, :points, now(), :username)");
             $score->execute([
                 'username' => $_SESSION['username'],
                 'word' => $_SESSION['mot'],
                 'difficulty' => $_SESSION['difficulty'],
+                'attempt' => $_SESSION['erreurs'],
                 'points' => $pointsGagnes,
             ]);
 
@@ -136,11 +137,12 @@ require 'header.php';
 
             $pointsPerdus = $multiplicateur * strlen($mot);
 
-            $score = $dbh->prepare("INSERT INTO games (word, difficulty, victory, points, created_at, username) VALUES (:word, :difficulty, false, :points, now(), :username)");
+            $score = $dbh->prepare("INSERT INTO games (word, difficulty, attempts, victory, points, created_at, username) VALUES (:word, :difficulty, :attempt,  false, :points, now(), :username)");
             $score->execute([
                 'username' => $_SESSION['username'],
                 'word' => $_SESSION['mot'],
                 'difficulty' => $_SESSION['difficulty'],
+                'attempt' => $_SESSION['erreurs'],
                 'points' => -1 * $pointsPerdus,
             ]);
 

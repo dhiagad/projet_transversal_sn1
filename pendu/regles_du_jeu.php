@@ -24,7 +24,7 @@ require'header.php';
         <li>Le score est calculé en fonction de la difficulté choisie.</li>
         <li>Plus la difficulté est élevée, plus vous gagnez de points.</li>
         <li>Plus il vous reste de vies plus vous gagnez de points, si vous avez toutes vos vies vous gagnez le maximum de points.</li>
-        <li>Vous pouvez consulter votre score et votre classement dans la section "Classement".</li>
+        <li>Vous pouvez consulter votre score et votre classement dans la section "Classement" (il faut être connecté).</li>
         <li>Le score en cas de defaite est calculé en fonction de la difficulté et de la taille du mot.</li>
         <li>Le score en cas de defaite est toujours négatif, vous perdez donc des points.</li>
         <li>Le score en cas de victoire est calculé en fonction de la difficulté, de la taille du mot et du nombre de vies restantes.</li>

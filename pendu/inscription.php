@@ -19,7 +19,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = "Veuillez renseigner un nom d'utilisateur.";
     } elseif ($password === '') {
         $message = "Veuillez renseigner un mot de passe.";
-    } else {
+    }elseif (!preg_match('/\p{Nd}/u', $password)) {
+        $message = "Il faut au moins un chiffre.";
+    }elseif (!preg_match('/\p{Lu}/u', $password)) {
+        $message = "Il faut au moins une lettre majuscule.";
+    }elseif (!preg_match('/\p{L}/u', $password)) {
+        $message = "Il faut au moins une lettre minuscule.";
+    }elseif (!preg_match('/\p{P}/u', $password)) {
+        $message = "Il faut au moins un caractère spécial.";
+    }elseif (strlen($password) < 12) {
+        $message = "Le mot de passe doit contenir au moins 12 caractères.";
+    }else {
         $doublons = $dbh->prepare('SELECT COUNT(*) FROM `users` WHERE `username` = :username');
         $doublons->execute([
             'username' => $username,

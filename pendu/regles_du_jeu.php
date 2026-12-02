@@ -25,6 +25,11 @@ require'header.php';
         <li>Plus la difficulté est élevée, plus vous gagnez de points.</li>
         <li>Plus il vous reste de vies plus vous gagnez de points, si vous avez toutes vos vies vous gagnez le maximum de points.</li>
         <li>Vous pouvez consulter votre score et votre classement dans la section "Classement".</li>
+        <li>Le score en cas de defaite est calculé en fonction de la difficulté et de la taille du mot.</li>
+        <li>Le score en cas de defaite est toujours négatif, vous perdez donc des points.</li>
+        <li>Le score en cas de victoire est calculé en fonction de la difficulté, de la taille du mot et du nombre de vies restantes.</li>
+        <li>Le score en cas de victoire est toujours positif, vous gagnez donc des points.</li>
+        <li>Vous gagne aussi un bonus en plus si vous finissez le mot en le devinant en entier.</li>
     </ul>
     <p>Amusez-vous bien et bonne chance !</p>
 <?php

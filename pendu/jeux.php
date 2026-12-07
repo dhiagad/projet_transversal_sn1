@@ -97,6 +97,7 @@ require 'header.php';
         ?>
         <p class="word">Mot : <span><?php echo $affichage; ?></span></p>
         <p class="errors">Erreurs : <?php echo $_SESSION['erreurs']; ?>/6</p>
+        <p>Lettres déjà testées : <?php echo implode(", ", $_SESSION['lettresTrouvees']); ?></p>
         <form method="POST">
             <label for="lettre">Choisis une lettre :</label>
             <input type="text" id="lettre" name="lettre" maxlength="1" required>

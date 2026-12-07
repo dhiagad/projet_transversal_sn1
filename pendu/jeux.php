@@ -88,25 +88,32 @@ if (isset($_SESSION['mot'])) {
 require 'header.php';
 ?>
 <main class="game">
-    <h1>Jeu du pendu</h1>
-    <?php
-    if ($message !== '') {
-        echo '<p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>';
-        echo '<p><a href="index.php">Choisir une difficulté</a></p>';
-    } else {
-        ?>
-        <p class="word">Mot : <span><?php echo $affichage; ?></span></p>
-        <p class="errors">Erreurs : <?php echo $_SESSION['erreurs']; ?>/8</p>
-        <p>Lettres déjà testées : <?php echo implode(", ", $_SESSION['lettresTrouvees']); ?></p>
-        <form method="POST">
-            <label for="lettre">Choisis une lettre :</label>
-            <input type="text" id="lettre" name="lettre" maxlength="1" required>
-            <button type="submit">Tester</button>
-        </form>
-        <img src="img/<?php echo ($_SESSION['erreurs'] + 1); ?>.png" alt="Pendu" class="pendu-image">
-        <form method="POST">
-            <button type="submit" name="reset">Réessayer</button>
-        </form>
+    <div class="game-container">
+        <div class="droite">
+            <h1>Jeu du pendu</h1>
+            <?php
+            if ($message !== '') {
+                echo '<p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>';
+                echo '<p><a href="index.php">Choisir une difficulté</a></p>';
+            } else {
+            ?>
+            <p class="word">Mot : <span><?php echo $affichage; ?></span></p>
+            <p class="errors">Erreurs : <?php echo $_SESSION['erreurs']; ?>/7</p>
+            <p>Lettres déjà testées : <?php echo implode(", ", $_SESSION['lettresTrouvees']); ?></p>
+            <form class="game-form" method="POST">
+                <label for="lettre">Choisis une lettre :</label>
+                <input type="text" id="lettre" name="lettre" maxlength="1" required>
+                <button type="submit">Tester</button>
+            </form>
+        
+            <form class="game-form" method="POST">
+                <button type="submit" name="reset">Réessayer</button>
+            </form>
+        </div>
+        <div class="gauche">
+            <img class="pendu-image" src="img/<?php echo $_SESSION['erreurs']+1; ?>.png" alt="Pendu">
+        </div>
+    </div>
         <?php
         $score = $dbh->prepare("SELECT multiplicateur FROM difficulty WHERE name = :difficulty");
         $score->execute(['difficulty' => $_SESSION['difficulty']]);
@@ -115,7 +122,7 @@ require 'header.php';
         if ($victoire) {
             echo "<h2>Bravo ! Vous avez gagné !</h2>";
 
-            $pointsGagnes = $multiplicateur * ((8 - $_SESSION['erreurs']) + strlen($mot));
+            $pointsGagnes = $multiplicateur * ((7 - $_SESSION['erreurs']) + strlen($mot));
 
             $score = $dbh->prepare("INSERT INTO games (word, difficulty, attempts, victory, points, created_at, username) VALUES (:word, :difficulty, :attempt, true, :points, now(), :username)");
             $score->execute([
@@ -133,7 +140,7 @@ require 'header.php';
             ]);
         }
 
-        if ($_SESSION['erreurs'] >= 8) {
+        if ($_SESSION['erreurs'] >= 7) {
             echo "<h2> perdu !</h2>";
             echo "<p>Le mot c'était : " . htmlspecialchars($mot, ENT_QUOTES, 'UTF-8') . "</p>";
 

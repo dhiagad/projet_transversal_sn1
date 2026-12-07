@@ -103,6 +103,7 @@ require 'header.php';
             <input type="text" id="lettre" name="lettre" maxlength="1" required>
             <button type="submit">Tester</button>
         </form>
+        <img src="img/<?php echo ($_SESSION['erreurs'] + 1); ?>.png" alt="Pendu" class="pendu-image">
         <form method="POST">
             <button type="submit" name="reset">Réessayer</button>
         </form>

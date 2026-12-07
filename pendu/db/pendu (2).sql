@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : mer. 02 déc. 2026 à 09:18
+-- Généré le : lun. 07 déc. 2026 à 08:49
 -- Version du serveur : 8.4.7
 -- Version de PHP : 8.3.28
 
@@ -55,15 +55,40 @@ INSERT INTO `difficulty` (`id`, `name`, `color`, `nb_lettre`, `multiplicateur`) 
 DROP TABLE IF EXISTS `games`;
 CREATE TABLE IF NOT EXISTS `games` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `user_id` int NOT NULL,
-  `word_id` int NOT NULL,
+  `word` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
   `difficulty` varchar(6) COLLATE utf8mb4_unicode_ci NOT NULL,
   `attempts` int NOT NULL,
   `victory` tinyint(1) NOT NULL,
   `points` int NOT NULL,
   `created_at` datetime NOT NULL,
+  `username` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `games`
+--
+
+INSERT INTO `games` (`id`, `word`, `difficulty`, `attempts`, `victory`, `points`, `created_at`, `username`) VALUES
+(1, 'GOMME', 'easy', 0, 1, 9, '2026-12-02 11:05:11', 'eliot'),
+(2, 'FAUTEUIL', 'easy', 0, 1, 14, '2026-12-02 11:05:43', 'eliot'),
+(3, 'NOMBREUX', 'hard', 0, 1, 33, '2026-12-02 11:06:44', 'eliot'),
+(4, 'FOURCHETTE', 'medium', 0, 0, -20, '2026-12-02 11:07:25', 'eliot'),
+(5, 'NOMBREUX', 'hard', 4, 1, 30, '2026-12-02 11:15:47', 'eliot'),
+(6, 'CHANTIER', 'hard', 2, 1, 36, '2026-12-02 11:16:26', 'eliot'),
+(7, 'MANDARINE', 'medium', 6, 0, -18, '2026-12-02 13:13:12', 'test'),
+(8, 'HERBE', 'easy', 6, 0, -5, '2026-12-07 09:10:56', 'test'),
+(9, 'BALLON', 'easy', 6, 0, -6, '2026-12-07 09:11:36', 'test'),
+(10, 'SOURIS', 'easy', 6, 0, -6, '2026-12-07 09:12:22', 'test'),
+(11, 'LUTTE', 'easy', 1, 1, 10, '2026-12-07 09:12:32', 'test'),
+(12, 'BONJOUR', 'easy', 0, 1, 13, '2026-12-07 09:12:45', 'test'),
+(13, 'PARAPLUIE', 'medium', 2, 1, 26, '2026-12-07 09:13:27', 'test'),
+(14, 'ECOLE', 'easy', 5, 1, 6, '2026-12-07 09:15:47', 'test'),
+(15, 'ECOLE', 'easy', 0, 1, 11, '2026-12-07 09:23:47', 'test'),
+(16, 'ECOLE', 'easy', 0, 1, 13, '2026-12-07 09:31:52', 'test'),
+(17, 'ECOLE', 'easy', 0, 1, 13, '2026-12-07 09:32:31', 'test'),
+(18, 'CAROTTE', 'easy', 8, 0, -7, '2026-12-07 09:35:19', 'test'),
+(19, 'IMPRIMANTE', 'medium', 8, 0, -20, '2026-12-07 09:42:16', 'test');
 
 -- --------------------------------------------------------
 
@@ -80,15 +105,16 @@ CREATE TABLE IF NOT EXISTS `users` (
   `created_at` date NOT NULL,
   `score` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `users`
 --
 
 INSERT INTO `users` (`id`, `username`, `email`, `password`, `created_at`, `score`) VALUES
-(8, 'test', 'test@test.com', '$2y$10$.uMrVQu8PJQkJS3zn0yCje2E/amf1YEC8YSZJYsr7Enl67u5WwKT2', '2026-11-14', 0),
-(13, 'eliot', 'eliot@test.com', '$2y$10$2q56h2LTrDxpTXWrgIK1WeSmwvmFFUjqFQai40eSEvgMXAu8xI1eG', '2026-12-02', 0);
+(8, 'test', 'test@test.com', '$2y$10$.uMrVQu8PJQkJS3zn0yCje2E/amf1YEC8YSZJYsr7Enl67u5WwKT2', '2026-11-14', 30),
+(13, 'eliot', 'eliot@test.com', '$2y$10$2q56h2LTrDxpTXWrgIK1WeSmwvmFFUjqFQai40eSEvgMXAu8xI1eG', '2026-12-02', 102),
+(14, 'UTILISATUEUR', 'mail@mail.com', '$2y$10$YwXvYuGjGoW4KGlCsvJ0feywUCIHUorfWv3YnLhHh83xjDQBOnH.K', '2026-12-02', 0);
 
 -- --------------------------------------------------------
 

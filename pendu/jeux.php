@@ -96,7 +96,7 @@ require 'header.php';
     } else {
         ?>
         <p class="word">Mot : <span><?php echo $affichage; ?></span></p>
-        <p class="errors">Erreurs : <?php echo $_SESSION['erreurs']; ?>/6</p>
+        <p class="errors">Erreurs : <?php echo $_SESSION['erreurs']; ?>/8</p>
         <p>Lettres déjà testées : <?php echo implode(", ", $_SESSION['lettresTrouvees']); ?></p>
         <form method="POST">
             <label for="lettre">Choisis une lettre :</label>
@@ -114,7 +114,7 @@ require 'header.php';
         if ($victoire) {
             echo "<h2>Bravo ! Vous avez gagné !</h2>";
 
-            $pointsGagnes = $multiplicateur * ((6 - $_SESSION['erreurs']) + strlen($mot));
+            $pointsGagnes = $multiplicateur * ((8 - $_SESSION['erreurs']) + strlen($mot));
 
             $score = $dbh->prepare("INSERT INTO games (word, difficulty, attempts, victory, points, created_at, username) VALUES (:word, :difficulty, :attempt, true, :points, now(), :username)");
             $score->execute([
@@ -132,7 +132,7 @@ require 'header.php';
             ]);
         }
 
-        if ($_SESSION['erreurs'] >= 6) {
+        if ($_SESSION['erreurs'] >= 8) {
             echo "<h2> perdu !</h2>";
             echo "<p>Le mot c'était : " . htmlspecialchars($mot, ENT_QUOTES, 'UTF-8') . "</p>";
 

@@ -7,9 +7,10 @@ if (!isset($_SESSION['username'])) {
 }
 
 $message = '';
+$gameMessage = '';
 
 if (isset($_POST['reset'])) {
-    unset($_SESSION['mot'], $_SESSION['lettresTrouvees'], $_SESSION['erreurs']);
+    unset($_SESSION['mot'], $_SESSION['lettresTrouvees'], $_SESSION['erreurs'], $_SESSION['motEntierTrouve']);
     $difficultyQuery = isset($_SESSION['difficulty'])
         ? '?difficulty=' . rawurlencode($_SESSION['difficulty'])
         : '';
@@ -19,7 +20,7 @@ if (isset($_POST['reset'])) {
 
 $requestedDifficulty = $_GET['difficulty'] ?? null;
 if ($requestedDifficulty !== null && $requestedDifficulty !== ($_SESSION['difficulty'] ?? null)) {
-    unset($_SESSION['mot'], $_SESSION['lettresTrouvees'], $_SESSION['erreurs']);
+    unset($_SESSION['mot'], $_SESSION['lettresTrouvees'], $_SESSION['erreurs'], $_SESSION['motEntierTrouve']);
 }
 
 if (!isset($_SESSION['mot'])) {
@@ -46,6 +47,7 @@ if (!isset($_SESSION['mot'])) {
         shuffle($letters);
         $_SESSION['lettresTrouvees'] = array_slice($letters, 0, (int) $selectedWord['nb_lettre']);
         $_SESSION['erreurs'] = 0;
+        $_SESSION['motEntierTrouve'] = false;
         $_SESSION['difficulty'] = $selectedWord['difficulty'];
     }
 }
@@ -53,14 +55,35 @@ if (!isset($_SESSION['mot'])) {
 if (isset($_SESSION['mot'])) {
     $mot = $_SESSION['mot'];
 
-    if (isset($_POST['lettre'])) {
-        $lettre = strtoupper($_POST['lettre']);
+    if (!isset($_SESSION['motEntierTrouve'])) {
+        $_SESSION['motEntierTrouve'] = false;
+    }
 
-        if (!in_array($lettre, $_SESSION['lettresTrouvees'])) {
-            $_SESSION['lettresTrouvees'][] = $lettre;
+    if ($_SESSION['erreurs'] < 7 && !$_SESSION['motEntierTrouve']) {
+        if (isset($_POST['lettre'])) {
+            $lettre = strtoupper($_POST['lettre']);
 
-            if (strpos($mot, $lettre) === false) {
-                $_SESSION['erreurs']++;
+            if (!in_array($lettre, $_SESSION['lettresTrouvees'])) {
+                $_SESSION['lettresTrouvees'][] = $lettre;
+
+                if (strpos($mot, $lettre) === false) {
+                    $_SESSION['erreurs']++;
+                }
+            }
+        }
+
+        if (isset($_POST['mot_complet'])) {
+            $proposition = strtoupper(trim($_POST['mot_complet']));
+
+            if ($proposition == $mot) {
+                $_SESSION['lettresTrouvees'] = str_split($mot);
+                $_SESSION['motEntierTrouve'] = true;
+            } else {
+                $_SESSION['erreurs'] += 2;
+                if ($_SESSION['erreurs'] > 7) {
+                    $_SESSION['erreurs'] = 7;
+                }
+                $gameMessage = 'Mauvais mot : tu perds 2 vies.';
             }
         }
     }
@@ -100,12 +123,22 @@ require 'header.php';
             <p class="word">Mot : <span><?php echo $affichage; ?></span></p>
             <p class="errors">Erreurs : <?php echo $_SESSION['erreurs']; ?>/7</p>
             <p>Lettres déjà testées : <?php echo implode(", ", $_SESSION['lettresTrouvees']); ?></p>
-            <form class="game-form" method="POST">
-                <label for="lettre">Choisis une lettre :</label>
-                <input type="text" id="lettre" name="lettre" maxlength="1" required>
-                <button type="submit">Tester</button>
-            </form>
-        
+            <?php if (!$victoire && $_SESSION['erreurs'] < 7) { ?>
+                <?php if ($gameMessage !== '') { ?>
+                    <p><?php echo htmlspecialchars($gameMessage, ENT_QUOTES, 'UTF-8'); ?></p>
+                <?php } ?>
+                <form class="game-form" method="POST">
+                    <label for="lettre">Choisis une lettre :</label>
+                    <input type="text" id="lettre" name="lettre" maxlength="1" required>
+                    <button type="submit">Tester</button>
+                </form>
+                <form class="game-form" method="POST">
+                    <label for="mot_complet">Proposer le mot entier (+5 points si correct) :</label>
+                    <input type="text" id="mot_complet" name="mot_complet" maxlength="30" required>
+                    <button type="submit">Valider le mot</button>
+                </form>
+            <?php } ?>
+
             <form class="game-form" method="POST">
                 <button type="submit" name="reset">Réessayer</button>
             </form>
@@ -123,6 +156,9 @@ require 'header.php';
             echo "<h2>Bravo ! Vous avez gagné !</h2>";
 
             $pointsGagnes = $multiplicateur * ((7 - $_SESSION['erreurs']) + strlen($mot));
+            if ($_SESSION['motEntierTrouve']) {
+                $pointsGagnes += 5;
+            }
 
             $score = $dbh->prepare("INSERT INTO games (word, difficulty, attempts, victory, points, created_at, username) VALUES (:word, :difficulty, :attempt, true, :points, now(), :username)");
             $score->execute([

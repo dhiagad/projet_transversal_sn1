@@ -90,18 +90,54 @@ main nav a {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 24px;
     margin-top: 20px;
 }
 .game-form {
     display: flex;
     flex-direction: column;
-    align-items: left;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px;
+    border-radius: 4px;
+    background-color: #f7f7f7;
 }
-.game-container .droite{
-    justify-content: right;
+.game-container .droite {
+    flex: 1;
 }
-.game-container .gauche{
-    justify-content: left;
+.game-container .gauche {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+.game-form input {
+    box-sizing: border-box;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+.game-form button:hover {
+    background-color: #333;
+}
+.word {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+.pendu-image {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        flex-direction: column;
+    }
+
+    .pendu-image {
+        max-width: 200px;
+    }
 }
 
 /* classement */
